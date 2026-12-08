@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Emoji Face-Off</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="glow glow-a"></div><div class="glow glow-b"></div>
+<main class="shell">
+  <header class="topbar">
+    <div class="brand"><div class="brand-icon">✦</div><div><div class="brand-name">EMOJI <span>FACE-OFF</span></div><div class="brand-sub">THE EXPRESSION SHOWDOWN</div></div></div>
+    <div class="live-pill"><i></i> CAMERA ARENA</div>
+  </header>
+
+  <section id="setup" class="setup-panel panel">
+    <div class="eyebrow">READY, SET, EXPRESS</div>
+    <h1>Can you <span>match</span> that face?</h1>
+    <p class="intro">Two players. One emoji. One legendary face-off.</p>
+    <div class="setup-grid">
+      <label>PLAYER ONE<input id="p1" maxlength="18" value="Player 1"></label>
+      <label>PLAYER TWO<input id="p2" maxlength="18" value="Player 2"></label>
+    </div>
+    <div class="mode-label">CHOOSE YOUR GAME</div>
+    <div class="mode-grid">
+      <button class="mode-card selected" data-mode="game"><span class="mode-emoji">⚡</span><b>Quick Match</b><small>5 expression rounds</small></button>
+      <button class="mode-card" data-mode="tournament"><span class="mode-emoji">🏆</span><b>Tournament</b><small>7-round showdown</small></button>
+      <button class="mode-card" data-mode="practice"><span class="mode-emoji">🎯</span><b>Practice</b><small>Play without points</small></button>
+    </div>
+    <button id="start" class="primary">ENTER THE ARENA <span>→</span></button>
+    <div class="privacy-note">🔒 Camera processing stays on this Raspberry Pi. No video is saved.</div>
+  </section>
+
+  <section id="arena" class="hidden">
+    <div class="arena-head">
+      <div><div class="eyebrow">THE ARENA</div><h2 id="arena-title">ROUND 1 <span>/ 5</span></h2></div>
+      <div class="status-chip" id="status">Waiting for players…</div>
+    </div>
+    <div class="game-grid">
+      <div class="camera-card panel">
+        <div class="card-top"><span>LIVE CAMERA</span><span class="camera-state"><i></i><b id="camera-status">CONNECTING</b></span></div>
+        <div class="video-wrap"><img src="/video" alt="Live camera view"><div class="cam-overlay" id="face-hint">Player 1: left side · Player 2: right side</div><div class="countdown-overlay hidden" id="countdown"><span id="countdown-number">5</span><small>GET YOUR EXPRESSION READY</small></div></div>
+        <div class="player-bars">
+          <div class="player-bar p-one"><div class="player-meta"><b id="name1">PLAYER 1</b><strong id="live1">0%</strong></div><div class="meter"><i id="bar1"></i></div></div>
+          <div class="player-bar p-two"><div class="player-meta"><b id="name2">PLAYER 2</b><strong id="live2">0%</strong></div><div class="meter"><i id="bar2"></i></div></div>
+        </div>
+      </div>
+      <aside class="side-stack">
+        <div class="target-card panel">
+          <div class="eyebrow">YOUR EXPRESSION</div>
+          <div class="target-emoji" id="target-emoji">😄</div>
+          <h3 id="target-name">Big Smile</h3>
+          <p>Copy the emoji as closely as you can!</p>
+          <div class="target-tip">💡 Try your eyes, eyebrows and mouth</div>
+        </div>
+        <div class="score-card panel">
+          <div class="eyebrow">MATCH SCOREBOARD</div>
+          <div class="score-row"><span id="score-name1">PLAYER 1</span><b id="score1">0</b></div>
+          <div class="score-row"><span id="score-name2">PLAYER 2</span><b id="score2">0</b></div>
+          <div class="score-foot">TOTAL POINTS</div>
+        </div>
+      </aside>
+    </div>
+    <div class="round-footer">
+      <div class="round-instruction"><b id="round-phase-title">AUTOMATIC EXPRESSION CAPTURE</b><small id="round-phase-help">Match the emoji before the countdown ends.</small></div>
+      <div class="auto-pill" id="auto-pill">AUTO CAPTURE ON</div>
+    </div>
+  </section>
+
+  <section id="results" class="panel result-panel hidden">
+    <div class="eyebrow">THE FINAL RESULT</div><div class="trophy">🏆</div>
+    <h1 id="winner-title">WE HAVE A WINNER!</h1><p id="winner-sub">What a face-off.</p>
+    <div class="final-scores"><div><span id="final-name1">PLAYER 1</span><b id="final-score1">0</b></div><div><span id="final-name2">PLAYER 2</span><b id="final-score2">0</b></div></div>
+    <button id="again" class="primary">PLAY AGAIN <span>↻</span></button>
+    <button id="menu" class="secondary">BACK TO MENU</button>
+  </section>
+
+  <footer>EMOJI FACE-OFF <span>•</span> BUILT FOR THE RASPBERRY PI 5</footer>
+</main>
+<script src="{{ url_for('static', filename='game.js') }}"></script>
+</body></html>
